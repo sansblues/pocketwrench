@@ -1,8 +1,8 @@
-# Preflight
+# pocketwrench
 
 Review your Half-Life speedrun before you submit it. Drop in your demos to see what the moderators look for. It all runs in your browser, so your demos stay on your computer.
 
-https://sansblues.github.io/preflight/
+https://sansblues.github.io/pocketwrench/
 
 ![Dragging a run's demos onto the page and getting the result](demo.gif)
 

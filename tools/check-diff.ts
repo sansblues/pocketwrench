@@ -1,4 +1,4 @@
-// Compares Preflight's checks with VolvoWrench's, run through ~/hl1/vw-oracle ("check" mode).
+// Compares pocketwrench's checks with VolvoWrench's, run through ~/hl1/vw-oracle ("check" mode).
 // Usage: node tools/check-diff.ts <oracle check .json>...
 // Every line VolvoWrench prints is mapped to a kind of finding and its subject, then counted per demo.
 
@@ -11,7 +11,7 @@ type Item = `${string}|${string}`; // kind|subject
 const count = (m: Map<Item, number>, k: Item) => m.set(k, (m.get(k) ?? 0) + 1);
 // Each item is kind|subject|severity.
 
-// Kinds VolvoWrench doesn't have: Preflight's improvements.
+// Kinds VolvoWrench doesn't have: pocketwrench's improvements.
 const Extra: Kind[] = ['broken', 'unfinished', 'missing', 'conflict', 'copy', 'naming', 'no-bxt', 'timer-start', 'timer-jump', 'no-game-end', 'no-level-end', 'setup'];
 // Deliberate severity changes. VolvoWrench prints these uncoloured, except a number written differently, which it shows in red.
 const Reseverity: Partial<Record<Kind, [string, string]>> = {
@@ -24,11 +24,11 @@ const harmless = (command: string) => {
   const rule = allRules.get(name.toUpperCase());
   return rule !== undefined && (value === undefined || compareCvar(rule, value) !== 'different');
 };
-// And timer commands from the run-start bind, which Preflight allows until the timer moves.
+// And timer commands from the run-start bind, which pocketwrench allows until the timer moves.
 const intended = (kind: string, subject: string) =>
   (['disallowed', 'probably-disallowed', 'bxt-command'].includes(kind) && harmless(subject)) || (kind.startsWith('load') && /\.sav$/i.test(subject)) ||
   (kind === 'bxt-command' && /^bxt_timer_(start|reset)$/i.test(subject));
-// Individual levels: the official config's setup and triggers, which Preflight checks against the config instead.
+// Individual levels: the official config's setup and triggers, which pocketwrench checks against the config instead.
 const SetupItems = /^(cvar\|sv_cheats "1"|cvar\|bxt_show_custom_triggers "0"|bxt-command\|(bxt_ch_set_(health|armor) |bxt_timer_(reset|start|stop)\||bxt_triggers_delete 1\|)|disallowed\|(wait|disconnect)\||(autojump|ducktap)\|-)/;
 const severity = (color: string) => (color === 'illegal' ? 'problem' : color === 'warning' ? 'check' : 'info');
 
@@ -85,7 +85,7 @@ function vwItems(entries: [string, string][]): { items: Map<Item, number>; unmap
   return { items, unmapped };
 }
 
-/** Preflight's findings for one demo, keyed like VolvoWrench's. */
+/** pocketwrench's findings for one demo, keyed like VolvoWrench's. */
 function ourItems(findings: ReturnType<typeof checkRun>['findings'], demo: string, mode: string): Map<Item, number> {
   const items = new Map<Item, number>();
   for (const f of findings) {
@@ -134,8 +134,8 @@ for (const file of process.argv.slice(2)) {
       !(report.individualLevel && SetupItems.test(k) && (ours.get(k) ?? 0) < (theirs.items.get(k) ?? 0)));
     if (!diff.length && !theirs.unmapped.length) { same++; continue; }
     console.log(`\n${d.path}`);
-    for (const k of diff.slice(0, 10)) console.log(`  ${k}: VolvoWrench ${theirs.items.get(k) ?? 0}, Preflight ${ours.get(k) ?? 0}`);
+    for (const k of diff.slice(0, 10)) console.log(`  ${k}: VolvoWrench ${theirs.items.get(k) ?? 0}, pocketwrench ${ours.get(k) ?? 0}`);
     for (const u of theirs.unmapped.slice(0, 5)) console.log(`  unmapped VolvoWrench line: ${u}`);
   }
 }
-console.log(`\n${same}/${demos} demos in ${runs} runs agree.`, 'Preflight only:', Object.fromEntries(extras));
+console.log(`\n${same}/${demos} demos in ${runs} runs agree.`, 'pocketwrench only:', Object.fromEntries(extras));

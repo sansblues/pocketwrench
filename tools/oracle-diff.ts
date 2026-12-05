@@ -1,4 +1,4 @@
-// Compares Preflight's parser with VolvoWrench's, run through ~/hl1/vw-oracle.
+// Compares pocketwrench's parser with VolvoWrench's, run through ~/hl1/vw-oracle.
 // Usage: node tools/oracle-diff.ts <oracle.jsonl>
 // Each line of the oracle output names its demo; this parses the same file and reports any difference.
 
@@ -36,7 +36,7 @@ for (const line of lines) {
     broken: vw.errors.length > 0,
     header: vw.header,
     entries: vw.entries.map(({ framesParsed, ...e }: any) => e),
-    // VolvoWrench reads msec as a signed byte, Preflight as unsigned (usercmd_t.msec is a byte). No corpus demo has msec > 127.
+    // VolvoWrench reads msec as a signed byte, pocketwrench as unsigned (usercmd_t.msec is a byte). No corpus demo has msec > 127.
     stats: vw.stats,
     cheats: vw.cheats.map((c: string) => c.replace(/: (.*)/, (_, v) => `: ${Math.fround(Number(v))}`)),
     bxt: (vw.bxt ?? []).filter((g: unknown[]) => g.length > 0),

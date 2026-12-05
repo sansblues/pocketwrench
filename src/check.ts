@@ -197,7 +197,7 @@ export function detectMode(first: Demo | undefined): Mode {
 
 const Numeric = /^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?\s*$/;
 
-/** VolvoWrench compares upper-cased text. Preflight also accepts the same number written differently. */
+/** VolvoWrench compares upper-cased text. pocketwrench also accepts the same number written differently. */
 export function compareCvar(rule: string, value: string): 'same' | 'format' | 'different' {
   if (value.toUpperCase() === rule) return 'same';
   return Numeric.test(rule) && Numeric.test(value) && Number(rule) === Number(value) ? 'format' : 'different';
